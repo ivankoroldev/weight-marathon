@@ -1,11 +1,36 @@
 import type { Amount, MealType, Unit } from '../types'
+import { daysBetween, mondayIndex } from './dates'
+
+const pluralRules = new Intl.PluralRules('uk-UA')
 
 const WEEKDAYS = ['Понеділок', 'Вівторок', 'Середа', 'Четвер', 'П’ятниця', 'Субота', 'Неділя']
 export const WEEKDAYS_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд']
 
-/** Марафон стартує в понеділок, тому день 1 — понеділок. */
-export function weekdayName(dayNumber: number): string {
-  return WEEKDAYS[(dayNumber - 1) % 7]
+export function weekdayName(date: Date): string {
+  return WEEKDAYS[mondayIndex(date)]
+}
+
+const dayMonthFormat = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long' })
+
+/** «17 грудня» */
+export function formatDayMonth(date: Date): string {
+  return dayMonthFormat.format(date)
+}
+
+/** «Сьогодні», «Завтра», «Вчора» або назва дня тижня. */
+export function relativeDayName(date: Date, today: Date): string {
+  const diff = daysBetween(today, date)
+  if (diff === 0) return 'Сьогодні'
+  if (diff === 1) return 'Завтра'
+  if (diff === -1) return 'Вчора'
+  return weekdayName(date)
+}
+
+/** «1 день», «3 дні», «5 днів» */
+export function pluralDays(count: number): string {
+  const rule = pluralRules.select(count)
+  const word = rule === 'one' ? 'день' : rule === 'few' ? 'дні' : 'днів'
+  return `${count} ${word}`
 }
 
 export function weekNumber(dayNumber: number): number {
@@ -30,8 +55,6 @@ const UNIT_FORMS: Partial<Record<Unit, [one: string, few: string, many: string]>
   скибка: ['скибка', 'скибки', 'скибок'],
   банка: ['банка', 'банки', 'банок'],
 }
-
-const pluralRules = new Intl.PluralRules('uk-UA')
 
 function unitFor(unit: Unit, value: number): string {
   const forms = UNIT_FORMS[unit]

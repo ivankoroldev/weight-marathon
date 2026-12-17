@@ -1,18 +1,26 @@
 import type { MarathonDay } from '../types'
-import { weekNumber, weekdayName } from '../lib/format'
+import { formatDayMonth, relativeDayName, weekNumber } from '../lib/format'
 import { MealBlock } from './MealBlock'
 
-export function DayMenu({ day }: { day: MarathonDay }) {
+interface DayMenuProps {
+  day: MarathonDay
+  date: Date
+  today: Date
+  isDone: boolean
+}
+
+export function DayMenu({ day, date, today, isDone }: DayMenuProps) {
   return (
-    <article className="day" aria-labelledby="day-heading">
+    <article className="day" aria-labelledby="day-heading" data-done={isDone || undefined}>
       <header className="day__header">
         <h2 id="day-heading" className="day__number">
           <span className="visually-hidden">День </span>
           {day.number}
         </h2>
         <p className="day__meta">
-          <span className="day__weekday">{weekdayName(day.number)}</span>
-          <span>тиждень {weekNumber(day.number)}</span>
+          <span className="day__weekday">{relativeDayName(date, today)}</span>
+          <span>{formatDayMonth(date)}</span>
+          <span>{isDone ? 'виконано' : `тиждень ${weekNumber(day.number)}`}</span>
         </p>
       </header>
 

@@ -6,14 +6,15 @@ people flip between 28 days.
 
 ## Tokens
 
-| Token          | Light     | Dark      | Role                                      |
-| -------------- | --------- | --------- | ----------------------------------------- |
-| `--paper`      | `#F6F7F2` | `#1E1621` | Background, a cool kitchen-tile white     |
-| `--ink`        | `#3A2340` | `#F1ECF2` | Text, a deep plum instead of grey-black   |
-| `--muted`      | `#76697A` | `#A99BAD` | Snacks, notes, secondary text             |
-| `--grapefruit` | `#D9434F` | `#FF7A83` | The one accent: day numeral, selected day |
-| `--cucumber`   | `#2F6B48` | `#82C79A` | Recipe links and "has recipe" marks       |
-| `--line`       | `#DCD8CC` | `#3E3243` | Dotted leaders, calendar cell borders     |
+| Token             | Light     | Dark      | Role                                      |
+| ----------------- | --------- | --------- | ----------------------------------------- |
+| `--paper`         | `#F6F7F2` | `#1E1621` | Background, a cool kitchen-tile white     |
+| `--ink`           | `#3A2340` | `#F1ECF2` | Text, a deep plum instead of grey-black   |
+| `--muted`         | `#76697A` | `#A99BAD` | Snacks, notes, secondary text             |
+| `--grapefruit`    | `#D9434F` | `#FF7A83` | The one accent: day numeral, selected day |
+| `--cucumber`      | `#2F6B48` | `#82C79A` | Done state, recipe links                  |
+| `--cucumber-soft` | `#DCEBDF` | `#263A2F` | Background of a completed calendar day    |
+| `--line`          | `#DCD8CC` | `#3E3243` | Dotted leaders, calendar cell borders     |
 
 Type
 
@@ -40,6 +41,20 @@ One left-aligned column, max 34 rem, same on phone and desktop.
   ...
 [Попередній день]   [Наступний день]
 ```
+
+## Tracking (start date and done days)
+
+- No start date yet: a setup screen asks «Коли починаєш?» in the big Unbounded grapefruit type,
+  with three large presets (today, tomorrow, next Monday) and a native date input.
+- The calendar columns are real weekdays; day 1 shifts into the weekday of the start date.
+- Colour carries the state: grapefruit is "to do / selected", cucumber is "done".
+  When a day is marked done its big numeral turns from grapefruit to cucumber.
+- Calendar cells: today has a thick grapefruit ring, done days a soft cucumber fill and a tick,
+  future days muted text, selected day a solid fill.
+- The bottom bar sits under the thumb: square prev/next chevrons and one wide
+  «День виконано» toggle with a checkbox. Future days cannot be marked («Ще попереду»).
+- Mobile first: every tap target is at least 44 px, bottom bars respect the safe area,
+  hover styles only on devices that hover.
 
 ## Principles
 

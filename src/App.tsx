@@ -1,55 +1,79 @@
-import { useEffect, useState } from 'react'
-import { DayMenu } from './components/DayMenu'
-import { DayPicker } from './components/DayPicker'
+import { useState } from 'react'
+import { MarathonView } from './components/MarathonView'
+import { StartSetup } from './components/StartSetup'
+import { useLocalStorage } from './hooks/useLocalStorage'
+import { useToday } from './hooks/useToday'
+import { fromISODate, isISODate, marathonDayOn, type ISODate } from './lib/dates'
+import { formatDayMonth } from './lib/format'
 import { marathon } from './mocks/marathon'
 
-const lastDay = marathon.durationDays
+const isStart = (value: unknown): value is ISODate | null => value === null || isISODate(value)
+const isDayList = (value: unknown): value is number[] =>
+  Array.isArray(value) && value.every((n) => Number.isInteger(n))
 
 function App() {
-  const [selectedDay, setSelectedDay] = useState(1)
-  // Обчислюємо під час рендеру, а не тримаємо в окремому стані: це похідне значення.
-  const day = marathon.days[selectedDay - 1]
+  const today = useToday()
+  const [start, setStart] = useLocalStorage<ISODate | null>('weight-marathon:start', null, isStart)
+  const [doneList, setDoneList] = useLocalStorage<number[]>(
+    'weight-marathon:done-days',
+    [],
+    isDayList,
+  )
+  const [isEditingStart, setIsEditingStart] = useState(false)
 
-  const goTo = (dayNumber: number) => {
-    setSelectedDay(Math.min(Math.max(dayNumber, 1), lastDay))
+  // Set зручніший для перевірок, але в сховище кладемо масив: JSON не вміє Set.
+  const doneDays = new Set(doneList)
+
+  const toggleDone = (dayNumber: number) => {
+    setDoneList((current) =>
+      current.includes(dayNumber)
+        ? current.filter((n) => n !== dayNumber)
+        : [...current, dayNumber].sort((a, b) => a - b),
+    )
   }
-
-  const stepAndReveal = (step: number) => {
-    goTo(selectedDay + step)
-    document.getElementById('day-heading')?.scrollIntoView({ block: 'start' })
-  }
-
-  // Ефект тут доречний: підписка на подію браузера поза React.
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return
-      if (event.key === 'ArrowLeft') setSelectedDay((current) => Math.max(current - 1, 1))
-      if (event.key === 'ArrowRight') setSelectedDay((current) => Math.min(current + 1, lastDay))
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
 
   return (
     <div className="page">
       <header className="masthead">
         <h1 className="masthead__title">{marathon.title}</h1>
-        <p className="masthead__length">{marathon.durationDays} днів</p>
+        {start !== null && !isEditingStart && (
+          <button
+            type="button"
+            className="masthead__start"
+            aria-label={`Змінити дату старту, зараз ${formatDayMonth(fromISODate(start))}`}
+            onClick={() => setIsEditingStart(true)}
+          >
+            з {formatDayMonth(fromISODate(start))}
+          </button>
+        )}
       </header>
 
-      <DayPicker days={marathon.days} selected={selectedDay} onSelect={goTo} />
-
-      {/* key скидає стан рецептів, коли змінюється день */}
-      <DayMenu key={day.number} day={day} />
-
-      <nav className="pager" aria-label="Перемикання днів">
-        <button type="button" disabled={selectedDay === 1} onClick={() => stepAndReveal(-1)}>
-          Попередній день
-        </button>
-        <button type="button" disabled={selectedDay === lastDay} onClick={() => stepAndReveal(1)}>
-          Наступний день
-        </button>
-      </nav>
+      {start === null || isEditingStart ? (
+        <StartSetup
+          today={today}
+          durationDays={marathon.durationDays}
+          current={start ?? undefined}
+          onConfirm={(value) => {
+            setStart(value)
+            // Відмітки на днях, які з новою датою ще не настали, більше не мають сенсу.
+            const todayNumber = marathonDayOn(value, today)
+            setDoneList((current) => current.filter((n) => n <= todayNumber))
+            setIsEditingStart(false)
+          }}
+          onCancel={start ? () => setIsEditingStart(false) : undefined}
+        />
+      ) : (
+        // key: коли змінюється дата старту, MarathonView монтується наново
+        // і відкриває новий «сьогоднішній» день.
+        <MarathonView
+          key={start}
+          marathon={marathon}
+          start={start}
+          today={today}
+          doneDays={doneDays}
+          onToggleDone={toggleDone}
+        />
+      )}
 
       <p className="disclaimer">
         Навчальний проєкт, не медична порада. Перед зміною харчування порадься з лікарем.
