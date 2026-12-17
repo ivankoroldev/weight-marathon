@@ -11,6 +11,11 @@ export function MealBlock({ meal }: { meal: Meal }) {
     <section className="meal" data-snack={isSnack || undefined}>
       <h3 className="meal__title">{mealLabel(meal.type)}</h3>
       {meal.note && <p className="meal__note">{meal.note}</p>}
+      {meal.added && (
+        <p className="added-note">
+          В оригіналі запис обрізаний, тут варіант за зразком сусідніх днів.
+        </p>
+      )}
 
       {meal.items.length > 0 && (
         <ul className="meal__items">

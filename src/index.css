@@ -211,6 +211,12 @@ button {
   }
 }
 
+/* Пунктир — «не з оригіналу»: день, складений замість відсутнього */
+.day-picker__day[data-added] {
+  border-style: dashed;
+  border-color: var(--muted);
+}
+
 .day-picker__day[data-empty] {
   border-style: dashed;
   color: var(--muted);
@@ -298,6 +304,18 @@ button {
   font-size: var(--step-1);
   font-weight: 600;
   line-height: 1.2;
+}
+
+.added-note {
+  margin-bottom: 0.5rem;
+  padding-left: 0.7rem;
+  border-left: 2px dashed var(--muted);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.day__header + .added-note {
+  margin-bottom: 1.5rem;
 }
 
 .day__empty {

@@ -68,7 +68,9 @@ One left-aligned column, max 34 rem, same on phone and desktop.
 - Spend boldness once: the day numeral. Everything else is quiet text on paper, no cards.
 - Read like a printed menu: names left, amounts right, dotted leaders between.
 - Main meals lead, snacks step back.
-- Missing data is shown honestly (day 19, cut-off dinners), never hidden.
+- Reconstructed data is marked honestly: day 19 and the cut-off dinners were composed from
+  neighbouring days, so they get a dashed calendar cell and a dashed-border note; supplemented
+  recipes say what was added.
 - Motion only answers actions: the recipe panel opens, nothing animates on load.
 - Quality floor: works at 320 px, visible keyboard focus, arrow keys switch days,
   `prefers-reduced-motion` respected.

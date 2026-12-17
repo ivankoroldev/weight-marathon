@@ -23,10 +23,8 @@ export function RecipePanel({ id, recipe, isOpen }: RecipePanelProps) {
               {step}
             </p>
           ))}
-          {recipe.incomplete && (
-            <p className="recipe__warning">
-              Частина рецепта обрізана на скриншоті, тут лише те, що збереглося.
-            </p>
+          {recipe.supplement && (
+            <p className="recipe__warning">В оригіналі рецепт обрізаний. {recipe.supplement}</p>
           )}
         </div>
       </div>

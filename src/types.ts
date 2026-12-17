@@ -26,6 +26,8 @@ export interface Meal {
   items: MenuItem[]
   /** Примітка до всього прийому їжі, наприклад «щось одне на вибір». */
   note?: string
+  /** true — прийому їжі в оригіналі немає (обрізаний), ми склали його за зразком сусідніх днів. */
+  added?: boolean
 }
 
 export interface MarathonDay {
@@ -33,6 +35,8 @@ export interface MarathonDay {
   number: number
   /** Порожній масив — меню на цей день немає. */
   meals: Meal[]
+  /** true — дня немає в оригіналі, меню складене за зразком сусідніх днів. */
+  added?: boolean
 }
 
 export interface Marathon {
@@ -48,8 +52,8 @@ export interface Recipe {
   title: string
   ingredients: string[]
   steps: string[]
-  /** true, якщо частина рецепта не збереглася у джерелі. */
-  incomplete?: boolean
+  /** Що дописано, бо в джерелі рецепт обрізаний. Немає — рецепт повністю з оригіналу. */
+  supplement?: string
 }
 
 /** Страва з харчовою цінністю на одну порцію. Знадобиться для підрахунку калорій. */

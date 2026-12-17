@@ -47,6 +47,7 @@ export function DayPicker({
           isToday && 'сьогодні',
           isDone && 'виконано',
           isEmpty && 'меню немає',
+          day.added && 'меню додане',
         ].filter(Boolean)
 
         return (
@@ -56,6 +57,7 @@ export function DayPicker({
             className="day-picker__day"
             style={style}
             data-empty={isEmpty || undefined}
+            data-added={day.added || undefined}
             data-done={isDone || undefined}
             data-today={isToday || undefined}
             data-past={day.number < todayNumber || undefined}

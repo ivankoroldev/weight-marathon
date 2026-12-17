@@ -24,6 +24,12 @@ export function DayMenu({ day, date, today, isDone }: DayMenuProps) {
         </p>
       </header>
 
+      {day.added && (
+        <p className="added-note">
+          Цього дня у скриншотах немає. Меню складене за зразком сусідніх днів.
+        </p>
+      )}
+
       {day.meals.length === 0 ? (
         <p className="day__empty">
           Меню на цей день у скриншотах не збереглося. Візьми будь-який схожий день цього тижня.

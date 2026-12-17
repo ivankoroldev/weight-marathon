@@ -20,8 +20,8 @@ const dinner = (...items: MenuItem[]): Meal => ({ type: 'dinner', items })
 
 const withNote = (meal: Meal, note: string): Meal => ({ ...meal, note })
 
-const LOST = 'Запис обрізаний на скриншоті'
-const lostDinner = (): Meal => withNote(dinner(), LOST)
+// Те, чого немає в оригіналі (обрізане або відсутнє), складене за зразком сусідніх днів.
+const added = (meal: Meal): Meal => ({ ...meal, added: true })
 
 const oneSweet = (): Meal =>
   withNote(
@@ -227,11 +227,7 @@ const days: Omit<MarathonDay, 'number'>[] = [
       oneSweet(),
       lunch(item('Тушковані овочі', g(150)), item('Риба', g(200))),
       snack(item('Зелені яблука', pcs(2)), item('Горіхи', g(20))),
-      dinner(
-        item('Салат', g(250), {
-          note: 'фета, листя салату, огірок, куряча грудка; кінець рецепта обрізаний',
-        }),
-      ),
+      dinner(item('Салат з фетою і куркою', g(250), { recipeId: 'feta-chicken-salad' })),
     ],
   },
   {
@@ -252,8 +248,17 @@ const days: Omit<MarathonDay, 'number'>[] = [
       dinner(item('Риба', g(150)), item('Овочі', g(150))),
     ],
   },
-  // День 19 у скриншотах відсутній
-  { meals: [] },
+  // День 19 у скриншотах відсутній: складений за зразком днів 15–20
+  {
+    added: true,
+    meals: [
+      breakfast(item('Яйця', pcs(2)), item('Твердий сир', g(30)), item('Овочі', g(150))),
+      snack(item('Кефір або йогурт', ml(150))),
+      lunch(item('Булгур', g(40)), item('Куряче філе', g(150)), item('Овочевий салат', g(150))),
+      snack(item('Зелене яблуко'), item('Горіхи', g(20))),
+      dinner(item('Риба', g(150)), item('Тушковані овочі', g(150))),
+    ],
+  },
   {
     meals: [
       breakfast(
@@ -264,7 +269,7 @@ const days: Omit<MarathonDay, 'number'>[] = [
       oneSweet(),
       lunch(item('Овочевий суп', g(200)), item('Куряче філе', g(150))),
       snack(item('Яйце'), item('Огірок')),
-      lostDinner(),
+      added(dinner(item('Риба', g(150)), item('Овочі', g(150)))),
     ],
   },
   {
@@ -338,7 +343,7 @@ const days: Omit<MarathonDay, 'number'>[] = [
       oneSweet(),
       lunch(item('Гречка', g(50)), item('Курячі ніжки', g(200)), item('Овочі', g(150))),
       snack(item('Яйце'), item('Огірок', undefined, { note: 'або омлет із 2 білків' })),
-      lostDinner(),
+      added(dinner(item('Кисломолочний сир', g(150)), item('Кефір або йогурт', ml(100)))),
     ],
   },
   {
