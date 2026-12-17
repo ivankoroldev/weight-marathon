@@ -69,3 +69,13 @@ export interface Dish {
 //       які прийоми їжі дотримано (підказка: Record<MealType, boolean> не підійде,
 //       бо перекусів два — подумай, як позначати прийом їжі за індексом)
 // export interface DailyLog { ... }
+
+/** Прогрес людини в марафоні. Зараз лежить у data/progress.json, далі — на бекенді. */
+export interface Progress {
+  /** 'YYYY-MM-DD' або null, якщо дату старту ще не вибрано */
+  startDate: string | null
+  /** Номери виконаних днів марафону */
+  doneDays: number[]
+  /** Коли сервер востаннє зберіг прогрес (ISO), null якщо ще ні разу */
+  updatedAt: string | null
+}

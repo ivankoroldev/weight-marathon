@@ -1,34 +1,67 @@
 import { useState } from 'react'
 import { MarathonView } from './components/MarathonView'
 import { StartSetup } from './components/StartSetup'
-import { useLocalStorage } from './hooks/useLocalStorage'
+import { ThemeToggle } from './components/ThemeToggle'
+import { useProgress } from './hooks/useProgress'
 import { useToday } from './hooks/useToday'
-import { fromISODate, isISODate, marathonDayOn, type ISODate } from './lib/dates'
+import { fromISODate, marathonDayOn } from './lib/dates'
 import { formatDayMonth } from './lib/format'
 import { marathon } from './mocks/marathon'
 
-const isStart = (value: unknown): value is ISODate | null => value === null || isISODate(value)
-const isDayList = (value: unknown): value is number[] =>
-  Array.isArray(value) && value.every((n) => Number.isInteger(n))
-
 function App() {
   const today = useToday()
-  const [start, setStart] = useLocalStorage<ISODate | null>('weight-marathon:start', null, isStart)
-  const [doneList, setDoneList] = useLocalStorage<number[]>(
-    'weight-marathon:done-days',
-    [],
-    isDayList,
-  )
+  const { progress, source, saveState, update } = useProgress()
   const [isEditingStart, setIsEditingStart] = useState(false)
 
-  // Set зручніший для перевірок, але в сховище кладемо масив: JSON не вміє Set.
-  const doneDays = new Set(doneList)
+  const start = progress?.startDate ?? null
+  // Set зручніший для перевірок, але зберігаємо масив: JSON не вміє Set.
+  const doneDays = new Set<number>(progress?.doneDays)
 
   const toggleDone = (dayNumber: number) => {
-    setDoneList((current) =>
-      current.includes(dayNumber)
-        ? current.filter((n) => n !== dayNumber)
-        : [...current, dayNumber].sort((a, b) => a - b),
+    update((current) => ({
+      ...current,
+      doneDays: current.doneDays.includes(dayNumber)
+        ? current.doneDays.filter((n) => n !== dayNumber)
+        : [...current.doneDays, dayNumber].sort((a, b) => a - b),
+    }))
+  }
+
+  const changeStart = (startDate: string) => {
+    // Відмітки на днях, які з новою датою ще не настали, більше не мають сенсу.
+    const todayNumber = marathonDayOn(startDate, today)
+    update((current) => ({
+      ...current,
+      startDate,
+      doneDays: current.doneDays.filter((n) => n <= todayNumber),
+    }))
+    setIsEditingStart(false)
+  }
+
+  let content
+  if (progress === null) {
+    content = <p className="loading">Завантажую прогрес…</p>
+  } else if (start === null || isEditingStart) {
+    content = (
+      <StartSetup
+        today={today}
+        durationDays={marathon.durationDays}
+        current={start ?? undefined}
+        onConfirm={changeStart}
+        onCancel={start ? () => setIsEditingStart(false) : undefined}
+      />
+    )
+  } else {
+    content = (
+      // key: коли змінюється дата старту, MarathonView монтується наново
+      // і відкриває новий «сьогоднішній» день.
+      <MarathonView
+        key={start}
+        marathon={marathon}
+        start={start}
+        today={today}
+        doneDays={doneDays}
+        onToggleDone={toggleDone}
+      />
     )
   }
 
@@ -36,48 +69,39 @@ function App() {
     <div className="page">
       <header className="masthead">
         <h1 className="masthead__title">{marathon.title}</h1>
-        {start !== null && !isEditingStart && (
-          <button
-            type="button"
-            className="masthead__start"
-            aria-label={`Змінити дату старту, зараз ${formatDayMonth(fromISODate(start))}`}
-            onClick={() => setIsEditingStart(true)}
-          >
-            з {formatDayMonth(fromISODate(start))}
-          </button>
-        )}
+        <div className="masthead__tools">
+          {start !== null && !isEditingStart && (
+            <button
+              type="button"
+              className="masthead__start"
+              aria-label={`Змінити дату старту, зараз ${formatDayMonth(fromISODate(start))}`}
+              onClick={() => setIsEditingStart(true)}
+            >
+              з {formatDayMonth(fromISODate(start))}
+            </button>
+          )}
+          <ThemeToggle />
+        </div>
       </header>
 
-      {start === null || isEditingStart ? (
-        <StartSetup
-          today={today}
-          durationDays={marathon.durationDays}
-          current={start ?? undefined}
-          onConfirm={(value) => {
-            setStart(value)
-            // Відмітки на днях, які з новою датою ще не настали, більше не мають сенсу.
-            const todayNumber = marathonDayOn(value, today)
-            setDoneList((current) => current.filter((n) => n <= todayNumber))
-            setIsEditingStart(false)
-          }}
-          onCancel={start ? () => setIsEditingStart(false) : undefined}
-        />
-      ) : (
-        // key: коли змінюється дата старту, MarathonView монтується наново
-        // і відкриває новий «сьогоднішній» день.
-        <MarathonView
-          key={start}
-          marathon={marathon}
-          start={start}
-          today={today}
-          doneDays={doneDays}
-          onToggleDone={toggleDone}
-        />
+      {saveState === 'error' && (
+        <p className="save-error" role="alert">
+          Не вдалося зберегти прогрес. Перевір, що запущено npm run dev, і відміть ще раз.
+        </p>
       )}
 
-      <p className="disclaimer">
-        Навчальний проєкт, не медична порада. Перед зміною харчування порадься з лікарем.
-      </p>
+      {content}
+
+      <footer className="footer">
+        {progress !== null && (
+          <p>
+            {source === 'file'
+              ? 'Прогрес зберігається у файлі data/progress.json.'
+              : 'Сервера немає, тож прогрес зберігається лише в цьому браузері.'}
+          </p>
+        )}
+        <p>Навчальний проєкт, не медична порада. Перед зміною харчування порадься з лікарем.</p>
+      </footer>
     </div>
   )
 }

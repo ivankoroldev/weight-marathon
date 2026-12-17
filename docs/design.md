@@ -56,6 +56,13 @@ One left-aligned column, max 34 rem, same on phone and desktop.
 - Mobile first: every tap target is at least 44 px, bottom bars respect the safe area,
   hover styles only on devices that hover.
 
+## Theme
+
+- Light and dark share one set of tokens, switched by `data-theme` on `<html>`.
+- First visit follows the system setting; the sun/moon button in the masthead overrides it
+  and the choice is remembered on the device.
+- A tiny inline script in `index.html` sets the theme before the first paint, so dark mode never flashes light.
+
 ## Principles
 
 - Spend boldness once: the day numeral. Everything else is quiet text on paper, no cards.
