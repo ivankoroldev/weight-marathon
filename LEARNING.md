@@ -42,8 +42,8 @@ npm run dev
 Кожне завдання — окрема гілка і Pull Request, навіть якщо працюєш сам. Так ти звикаєш до командного процесу, а Vercel дає preview-адресу для кожного PR.
 
 ```bash
-git switch main && git pull
-git switch -c feat/domain-types      # гілка під завдання
+git checkout main && git pull
+git checkout -b feat/domain-types      # гілка під завдання
 # ... пишеш код ...
 npm run typecheck && npm run lint    # перед комітом
 git add -A && git commit -m "feat: add domain types"
