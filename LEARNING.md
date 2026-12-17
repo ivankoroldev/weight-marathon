@@ -22,12 +22,12 @@
 ## Перший запуск
 
 ```bash
-nvm use          # бере версію Node з .nvmrc (потрібна Node 22+)
+nvm use 22       # Node 22 (те саме, що в .nvmrc)
 npm install
 npm run dev
 ```
 
-Порада: зроби Node 26 типовою, щоб не писати `nvm use` щоразу: `nvm alias default 26`.
+Порада: зроби Node 22 типовою, щоб не писати `nvm use` щоразу: `nvm alias default 22`.
 
 У VS Code встанови рекомендовані розширення (зʼявиться підказка) і увімкни «Format on Save».
 

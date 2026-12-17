@@ -41,6 +41,19 @@ npm run dev    # http://localhost:5173
 | `npm run format`    | Format all files with Prettier |
 | `npm run preview`   | Serve the production build     |
 
+### Where progress is stored (temporary)
+
+Until there is a backend, the start date and completed days are saved to `data/progress.json`
+(git-ignored) by a small Vite plugin, [`server/progressApi.ts`](server/progressApi.ts):
+
+| Method | Path            | Body                      |
+| ------ | --------------- | ------------------------- |
+| `GET`  | `/api/progress` | —                         |
+| `PUT`  | `/api/progress` | `{ startDate, doneDays }` |
+
+It works in `npm run dev` and `npm run preview`. Without that server (a static deploy) the app
+falls back to `localStorage`. The real backend will keep the same API shape.
+
 ## Status
 
 Stage 0 — TypeScript and repository setup.

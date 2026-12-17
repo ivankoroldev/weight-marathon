@@ -25,3 +25,9 @@ dist-ssr
 
 # Personal learning plan (kept local only)
 План розвитку.md
+
+# Source menu scans (personal, large)
+pdf/
+
+# Local progress saved by the dev server (stand-in for the backend)
+data/
