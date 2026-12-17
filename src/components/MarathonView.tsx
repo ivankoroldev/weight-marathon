@@ -4,6 +4,7 @@ import { dateOfMarathonDay, marathonDayOn, type ISODate } from '../lib/dates'
 import { formatDayMonth, pluralDays } from '../lib/format'
 import { CheckIcon, DayPicker } from './DayPicker'
 import { DayMenu } from './DayMenu'
+import { ProgressBar } from './ProgressBar'
 
 interface MarathonViewProps {
   marathon: Marathon
@@ -49,6 +50,8 @@ export function MarathonView({
 
   return (
     <>
+      <ProgressBar done={doneDays.size} elapsed={todayNumber} total={lastDay} />
+
       <Status
         todayNumber={todayNumber}
         lastDay={lastDay}

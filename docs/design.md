@@ -51,6 +51,8 @@ One left-aligned column, max 34 rem, same on phone and desktop.
   When a day is marked done its big numeral turns from grapefruit to cucumber.
 - Calendar cells: today has a thick grapefruit ring, done days a soft cucumber fill and a tick,
   future days muted text, selected day a solid fill.
+- A thin progress bar under the masthead: cucumber for done days over a faint fill for days
+  already passed, so missed days show as the gap between them.
 - The bottom bar sits under the thumb: square prev/next chevrons and one wide
   «День виконано» toggle with a checkbox. Future days cannot be marked («Ще попереду»).
 - Mobile first: every tap target is at least 44 px, bottom bars respect the safe area,

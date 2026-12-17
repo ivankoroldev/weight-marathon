@@ -150,6 +150,33 @@ button {
   height: 1.3rem;
 }
 
+/* Прогрес марафону: виконані дні поверх днів, що минули */
+.progress {
+  position: relative;
+  height: 0.6rem;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.progress__elapsed,
+.progress__done {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--share);
+  border-radius: inherit;
+  transition: width 300ms ease-out;
+}
+
+.progress__elapsed {
+  background: color-mix(in srgb, var(--cucumber) 22%, var(--line));
+}
+
+.progress__done {
+  background: var(--cucumber);
+}
+
 /* Рядок стану: який сьогодні день і скільки виконано */
 .status {
   display: flex;
@@ -681,6 +708,8 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .recipe,
+  .progress__elapsed,
+  .progress__done,
   .day__number,
   .day-bar__done {
     transition: none;
