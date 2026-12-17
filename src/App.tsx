@@ -10,7 +10,7 @@ import { marathon } from './mocks/marathon'
 
 function App() {
   const today = useToday()
-  const { progress, source, saveState, update } = useProgress()
+  const { progress, saveState, update } = useProgress()
   const [isEditingStart, setIsEditingStart] = useState(false)
 
   const start = progress?.startDate ?? null
@@ -91,17 +91,6 @@ function App() {
       )}
 
       {content}
-
-      <footer className="footer">
-        {progress !== null && (
-          <p>
-            {source === 'file'
-              ? 'Прогрес зберігається у файлі data/progress.json.'
-              : 'Сервера немає, тож прогрес зберігається лише в цьому браузері.'}
-          </p>
-        )}
-        <p>Навчальний проєкт, не медична порада. Перед зміною харчування порадься з лікарем.</p>
-      </footer>
     </div>
   )
 }

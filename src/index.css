@@ -666,14 +666,6 @@ button {
   color: var(--paper);
 }
 
-.footer {
-  display: grid;
-  gap: 0.4rem;
-  padding: 1rem 0 1.5rem;
-  color: var(--muted);
-  font-size: var(--step--1);
-}
-
 .loading {
   padding: 3rem 0;
   color: var(--muted);
