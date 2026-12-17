@@ -1,7 +1,58 @@
-// Доменні типи марафону. Завдання етапу 0: опиши всі сутності без `any`.
-// Підказка: id — string, дати — рядок ISO 'YYYY-MM-DD'.
+// Доменні типи марафону.
 
-/** Страва з харчовою цінністю на одну порцію. Приклад, з якого варто почати. */
+export type MealType = 'breakfast' | 'snack' | 'lunch' | 'dinner'
+
+export type Unit = 'г' | 'мл' | 'шт' | 'скибка' | 'банка'
+
+/** Кількість продукту. `max` — для діапазону, наприклад 150–200 г. */
+export interface Amount {
+  value: number
+  max?: number
+  unit: Unit
+}
+
+/** Один рядок меню: продукт або страва з кількістю. */
+export interface MenuItem {
+  name: string
+  amount?: Amount
+  /** Уточнення: спосіб приготування, заміна. */
+  note?: string
+  /** Посилання на рецепт із `Recipe.id`. */
+  recipeId?: string
+}
+
+export interface Meal {
+  type: MealType
+  items: MenuItem[]
+  /** Примітка до всього прийому їжі, наприклад «щось одне на вибір». */
+  note?: string
+}
+
+export interface MarathonDay {
+  /** Номер дня, починаючи з 1. */
+  number: number
+  /** Порожній масив — меню на цей день немає. */
+  meals: Meal[]
+}
+
+export interface Marathon {
+  id: string
+  title: string
+  /** Тривалість у днях. */
+  durationDays: number
+  days: MarathonDay[]
+}
+
+export interface Recipe {
+  id: string
+  title: string
+  ingredients: string[]
+  steps: string[]
+  /** true, якщо частина рецепта не збереглася у джерелі. */
+  incomplete?: boolean
+}
+
+/** Страва з харчовою цінністю на одну порцію. Знадобиться для підрахунку калорій. */
 export interface Dish {
   id: string
   name: string
@@ -11,21 +62,10 @@ export interface Dish {
   carbs: number // вуглеводи, г
 }
 
-// TODO: тип прийому їжі як union: 'breakfast' | 'lunch' | 'dinner' | 'snack'
-// export type MealType = ...
-
-// TODO: Meal — прийом їжі в конкретний день: тип прийому + страви
-// export interface Meal { ... }
-
-// TODO: MarathonDay — номер дня (1..N) і список прийомів їжі
-// export interface MarathonDay { ... }
-
-// TODO: Marathon — назва, опис, тривалість у днях, дні
-// export interface Marathon { ... }
-
-// TODO: User — id, ім'я, email, роль ('user' | 'admin')
+// TODO (етап 0): User — id, ім'я, email, роль ('user' | 'admin')
 // export interface User { ... }
 
-// TODO: DailyLog — дата, вага, талія, самопочуття 1–5, нотатка,
-//       які прийоми їжі дотримано (підказка: Record<MealType, boolean>)
+// TODO (етап 0): DailyLog — дата, вага, талія, самопочуття 1–5, нотатка,
+//       які прийоми їжі дотримано (підказка: Record<MealType, boolean> не підійде,
+//       бо перекусів два — подумай, як позначати прийом їжі за індексом)
 // export interface DailyLog { ... }
